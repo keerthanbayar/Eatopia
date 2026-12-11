@@ -1,0 +1,149 @@
+/* Topbar.css */
+
+/* ===== Base Styles ===== */
+.topbar {
+  --primary-color: #4361ee;
+  --text-dark: #1a1a1a;
+  --text-light: #6b7280;
+  --bg-color: #ffffff;
+  --hover-bg: #f8f9fa;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --border-radius: 0.5rem;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 2rem;
+  background-color: var(--bg-color);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: 64px;
+}
+
+/* ===== Welcome Section ===== */
+.welcome-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.welcome-message {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.current-time {
+  font-size: 0.875rem;
+  color: var(--text-light);
+  font-weight: 400;
+}
+
+/* ===== Profile Section ===== */
+.profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+}
+
+.profile:hover {
+  background-color: var(--hover-bg);
+}
+
+.profile-pic {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e5e7eb;
+  transition: var(--transition);
+}
+
+.profile:hover .profile-pic {
+  border-color: var(--primary-color);
+  transform: scale(1.05);
+}
+
+.profile-tooltip {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background-color: var(--text-dark);
+  color: white;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--border-radius);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: var(--transition);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.profile:hover .profile-tooltip {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.profile-tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  right: 12px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: transparent transparent var(--text-dark) transparent;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+  .topbar {
+    padding: 0.75rem 1.25rem;
+    height: 56px;
+  }
+  
+  .welcome-message {
+    font-size: 1rem;
+  }
+  
+  .profile-pic {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    padding: 0.75rem 1rem;
+  }
+  
+  .welcome-container {
+    gap: 0.1rem;
+  }
+  
+  .welcome-message {
+    font-size: 0.9375rem;
+  }
+  
+  .current-time {
+    font-size: 0.8125rem;
+  }
+  
+  .profile-pic {
+    width: 32px;
+    height: 32px;
+  }
+}

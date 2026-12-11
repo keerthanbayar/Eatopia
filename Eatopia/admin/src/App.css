@@ -1,0 +1,13 @@
+/* App.css */
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Tektur:wght@400..900&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Crimson Text', serif;
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+}
+

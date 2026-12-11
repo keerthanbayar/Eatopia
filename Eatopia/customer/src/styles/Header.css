@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Tektur:wght@500&display=swap');
+
+.header {
+  width: 100%;
+  background: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  font-family: "Tektur", sans-serif;
+}
+
+/* Top Bar */
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.home-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logo {
+  width: 55px;
+  height: auto;
+  margin-right: 10px;
+}
+
+.title {
+  font-size: 1.6rem;
+  color: #68c4ff;
+  margin: 0;
+}
+
+/* Cart Icon Styling */
+.cart-icon {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.cart-image {
+  width: 38px;
+  height: 38px;
+}
+
+.cart-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background-color: red;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+/* Banner Section */
+.banner {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.banner-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-height: 450px;
+  object-fit: cover;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .title {
+    font-size: 1.4rem;
+  }
+
+  .cart-image {
+    width: 32px;
+    height: 32px;
+  }
+
+  .cart-count {
+    font-size: 10px;
+    padding: 1px 5px;
+  }
+
+  .banner-image {
+    max-height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo {
+    width: 45px;
+  }
+
+  .title {
+    font-size: 1.2rem;
+  }
+
+  .cart-image {
+    width: 28px;
+    height: 28px;
+  }
+
+  .banner-image {
+    max-height: 250px;
+  }
+}

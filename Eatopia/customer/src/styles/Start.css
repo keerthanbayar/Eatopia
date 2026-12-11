@@ -1,0 +1,165 @@
+/* styles/Start.css */
+
+.start-page {
+  position: relative;
+  height: 100vh;
+  min-height: 620px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #fff;
+  text-align: left;
+}
+
+.background-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -2;
+}
+
+.background-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(66, 24, 7, 0.82) 0%, rgba(124, 45, 18, 0.46) 48%, rgba(124, 45, 18, 0.12) 100%);
+  z-index: -1;
+}
+
+.top-controls {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+}
+
+.admin-login-icon {
+  cursor: pointer;
+  color: white;
+  transition: all 0.3s ease;
+  padding: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+}
+
+.admin-login-icon:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+.user-controls {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  padding: 10px 15px;
+  border-radius: 30px;
+}
+
+.user-info {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.logout-button {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: none;
+  padding: 5px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.logout-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.start-content {
+  width: min(620px, calc(100% - 40px));
+  justify-self: start;
+  margin-left: clamp(20px, 9vw, 140px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+  animation: fadeInUp .7s ease both;
+}
+
+.start-logo {
+  width: 78px;
+  height: 78px;
+  margin: 0 0 24px;
+  padding: 10px;
+  border-radius: 22px;
+  background: #fff;
+  object-fit: contain;
+  box-shadow: 0 14px 32px rgba(69, 26, 3, .28);
+}
+
+.start-eyebrow {
+  margin: 0 0 12px;
+  color: #fed7aa;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.start-content h1 {
+  max-width: 600px;
+  margin: 0;
+  font-size: clamp(48px, 7vw, 82px);
+  line-height: .96;
+  letter-spacing: -.05em;
+  text-shadow: 0 5px 28px rgba(69, 26, 3, .3);
+}
+
+.highlight { color: #fff3c4; }
+
+.start-description {
+  max-width: 520px;
+  margin: 24px 0 32px;
+  color: #fff7ed;
+  font-size: 19px;
+  line-height: 1.65;
+}
+
+.start-button {
+  min-height: 58px;
+  padding: 0 30px;
+  border-radius: 999px;
+  background: #fff;
+  color: #9a3412;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: 0 16px 34px rgba(69, 26, 3, .24);
+  transition: .2s ease;
+}
+
+.start-button:hover {
+  transform: translateY(-3px);
+  background: #fffaf5;
+  box-shadow: 0 20px 40px rgba(69, 26, 3, .32);
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 700px) {
+  .start-page { min-height: 560px; text-align: center; }
+  .background-overlay { background: linear-gradient(180deg, rgba(66,24,7,.68), rgba(124,45,18,.72)); }
+  .start-content { justify-self: center; margin: 0; width: calc(100% - 32px); }
+  .start-logo { margin-left: auto; margin-right: auto; }
+  .start-description { margin-left: auto; margin-right: auto; font-size: 16px; }
+}

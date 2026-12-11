@@ -1,0 +1,211 @@
+/* About.css */
+
+.about {
+  font-family: 'Poppins', sans-serif; /* Modern, clean font */
+  padding: 60px 25px; /* More padding for breathing room */
+  max-width: 1100px; /* Slightly wider content area */
+  margin: 40px auto; /* Centered with top/bottom margin */
+  line-height: 1.8; /* Increased line height for readability */
+  color: #333; /* Darker text for better contrast */
+  background-color: #fcfcfc; /* Very light background */
+  border-radius: 15px; /* Softer, more modern rounded corners */
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08); /* More subtle, spread-out shadow */
+  text-align: center;
+  overflow: hidden; /* Ensures no content spills out of rounded corners */
+}
+
+.about h2 {
+  color: #2c3e50; /* Deep blue-grey for headings */
+  font-size: 3.5em; /* Larger, more impactful heading */
+  margin-bottom: 35px; /* More space below heading */
+  position: relative;
+  display: inline-block;
+  padding-bottom: 20px; /* Space for the underline effect */
+  font-weight: 700; /* Bold heading */
+  letter-spacing: -0.5px; /* Tighter letter spacing for a sleek look */
+}
+
+.about h2::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 120px; /* Longer underline */
+  height: 6px; /* Thicker underline */
+  background-color: #e74c3c; /* Vibrant red accent */
+  border-radius: 3px;
+}
+
+.about > p { /* Target the direct paragraph child of .about */
+  font-size: 1.25em; /* Slightly larger main paragraph */
+  margin-bottom: 40px; /* More space below introductory paragraph */
+  color: #555;
+  max-width: 850px; /* Constrain width for better readability */
+  margin-left: auto;
+  margin-right: auto;
+  font-weight: 300; /* Lighter font weight for a modern feel */
+}
+
+.about-content {
+  display: flex;
+  flex-wrap: wrap; /* Allows sections to wrap on smaller screens */
+  justify-content: center; /* Centers content horizontally */
+  gap: 35px; /* Consistent gap between sections */
+  margin-top: 50px; /* Space above content sections */
+}
+
+.about-section {
+  flex: 1; /* Allows sections to grow and shrink */
+  min-width: 320px; /* Minimum width before wrapping */
+  max-width: 48%; /* Allows two columns with a small gap on larger screens */
+  background-color: #ffffff; /* White background for sections */
+  padding: 35px; /* More padding inside sections */
+  border-radius: 12px; /* Consistent rounded corners */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05); /* Softer shadow for sections */
+  text-align: left;
+  transition: transform 0.4s ease, box-shadow 0.4s ease; /* Smooth transition on hover */
+  border: 1px solid #eee; /* Subtle border for definition */
+}
+
+.about-section:hover {
+  transform: translateY(-8px); /* Lift effect on hover */
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1); /* Enhanced shadow on hover */
+}
+
+.about-section h3 {
+  color: #e74c3c; /* Red accent for subheadings */
+  font-size: 2.3em; /* Size for subheadings */
+  margin-bottom: 25px; /* Space below subheading */
+  border-bottom: 2px solid #f0f0f0; /* Subtle underline for subheadings */
+  padding-bottom: 15px;
+  font-weight: 600; /* Semi-bold */
+}
+
+.about-section p {
+  font-size: 1.05em; /* Slightly smaller text inside sections */
+  margin-bottom: 20px;
+  color: #666; /* Slightly lighter text color */
+}
+
+.about-section ul {
+  list-style: none; /* Remove default list bullets */
+  padding: 0;
+  margin-top: 25px;
+}
+
+.about-section ul li {
+  margin-bottom: 15px; /* Space between list items */
+  padding-left: 40px; /* Indent for the custom bullet */
+  position: relative;
+  font-size: 1.1em;
+  color: #444;
+}
+
+.about-section ul li::before {
+  content: '\2713'; /* Unicode checkmark */
+  color: #28a745; /* Green checkmark */
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+  font-size: 1.5em; /* Larger checkmark */
+  top: 0px; /* Adjust vertical alignment */
+}
+
+.about-image {
+  margin-top: 60px; /* More space above the image */
+  border-radius: 15px; /* Consistent rounded corners for image */
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); /* Subtle shadow for the image */
+  max-width: 900px; /* Constrain image width */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.about-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.6s ease; /* Smooth zoom effect on hover */
+}
+
+.about-image img:hover {
+  transform: scale(1.05); /* Slight zoom on hover */
+}
+
+/* --- Responsive Adjustments --- */
+
+@media (max-width: 1024px) {
+  .about {
+    padding: 50px 20px;
+    margin: 30px auto;
+  }
+  .about h2 {
+    font-size: 3em;
+  }
+  .about > p {
+    font-size: 1.15em;
+  }
+  .about-section {
+    max-width: 45%; /* Keep two columns if possible */
+  }
+}
+
+@media (max-width: 768px) {
+  .about {
+    padding: 40px 15px;
+    margin: 20px auto;
+  }
+  .about h2 {
+    font-size: 2.6em;
+    margin-bottom: 25px;
+  }
+  .about h2::after {
+    width: 90px;
+    height: 5px;
+  }
+  .about > p {
+    font-size: 1em;
+    margin-bottom: 30px;
+  }
+  .about-content {
+    flex-direction: column; /* Stack sections vertically */
+    align-items: center;
+    gap: 30px;
+    margin-top: 35px;
+  }
+  .about-section {
+    width: 95%; /* Almost full width */
+    max-width: 500px; /* Max width for stacked sections */
+    padding: 25px;
+  }
+  .about-section h3 {
+    font-size: 2em;
+    margin-bottom: 20px;
+  }
+  .about-section ul li {
+    font-size: 1em;
+    padding-left: 35px;
+  }
+  .about-image {
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about h2 {
+    font-size: 2.2em;
+  }
+  .about > p {
+    font-size: 0.95em;
+  }
+  .about-section {
+    padding: 20px;
+  }
+  .about-section h3 {
+    font-size: 1.8em;
+  }
+  .about-section ul li {
+    font-size: 0.95em;
+  }
+}

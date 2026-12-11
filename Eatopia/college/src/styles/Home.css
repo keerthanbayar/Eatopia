@@ -1,0 +1,14 @@
+/* src/styles/Home.css */
+
+/* Variables are ideally inherited from App.css. Redefine only if necessary. */
+:root {
+    --spacing-lg: 24px;
+    --background-light: #f8f9fa;
+}
+
+.home-page-wrapper {
+  min-height: 100%; /* Ensures the home page fills the available height */
+  padding: var(--spacing-lg); /* Overall page-level padding */
+  background-color: var(--background-light); /* Consistent background */
+  box-sizing: border-box; /* Include padding in dimensions */
+}

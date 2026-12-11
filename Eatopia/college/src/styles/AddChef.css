@@ -1,0 +1,115 @@
+/* src/styles/AddChef.css */
+
+/* Variables are ideally inherited from App.css. Redefine only if necessary. */
+:root {
+  --primary-color: #007bff;
+  --secondary-color: #6c757d;
+  --text-dark: #212529;
+  --card-bg: #ffffff;
+  --input-border: #ced4da;
+  --input-focus-border: #80bdff;
+  --button-hover-bg: #0056b3;
+  --text-light: #f8f9fa; /* Assuming text-light from App.css for button text */
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem; /* For h3 title */
+
+  --shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.add-chef-card { /* Specific class for AddChef's card */
+  /* Reuses .card base styles from App.css */
+  margin: var(--spacing-md);
+  max-width: 450px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.add-chef-card h3 {
+  font-size: var(--font-size-lg);
+  color: var(--text-dark);
+  margin-top: 0;
+  margin-bottom: var(--spacing-lg);
+  text-align: center;
+  font-weight: 600;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.form input[type="text"],
+.form input[type="number"] {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--input-border);
+  border-radius: var(--spacing-xs);
+  font-size: var(--font-size-base);
+  color: var(--text-dark);
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form input[type="text"]::placeholder,
+.form input[type="number"]::placeholder {
+  color: var(--secondary-color);
+  opacity: 0.7;
+}
+
+.form input[type="text"]:focus,
+.form input[type="number"]:focus {
+  outline: none;
+  border-color: var(--input-focus-border);
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.form button[type="submit"] {
+  background-color: var(--primary-color);
+  color: var(--text-light);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border: none;
+  border-radius: var(--spacing-xs);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  margin-top: var(--spacing-md);
+}
+
+.form button[type="submit"]:hover {
+  background-color: var(--button-hover-bg);
+  box-shadow: var(--shadow-sm);
+}
+
+.form button[type="submit"]:active {
+  transform: translateY(1px);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 600px) {
+  .add-chef-card {
+    margin: var(--spacing-md) var(--spacing-sm);
+    padding: var(--spacing-md);
+  }
+
+  .add-chef-card h3 {
+    font-size: 1.125rem;
+    margin-bottom: var(--spacing-md);
+  }
+
+  .form {
+    gap: var(--spacing-sm);
+  }
+
+  .form input,
+  .form button {
+    padding: var(--spacing-xs) var(--spacing-md);
+  }
+}

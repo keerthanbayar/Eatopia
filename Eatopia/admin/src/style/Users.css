@@ -1,0 +1,279 @@
+/* Users.css - Responsive styles for sidebar layout */
+
+.users-container {
+  margin-left: 240px; /* Match sidebar width */
+  min-height: 100vh;
+  background: var(--background-light, #f8f9fa);
+  transition: margin-left 0.3s ease;
+  padding: 2rem;
+}
+
+/* When sidebar is collapsed */
+.sidebar.collapsed ~ .main .users-container,
+.users-container.sidebar-collapsed {
+  margin-left: 80px; /* Match collapsed sidebar width */
+}
+
+.users-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.users-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0;
+  padding: 2rem 2rem 1rem;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.users-table-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.users-table-scroll {
+  overflow-x: auto;
+  overflow-y: visible;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  min-width: 800px; /* Ensure table doesn't get too cramped */
+}
+
+.users-table thead {
+  background: linear-gradient(135deg, #4361ee, #3730a3);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.users-table th {
+  padding: 1.25rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.users-table th:last-child {
+  border-right: none;
+}
+
+.users-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #e9ecef;
+  vertical-align: middle;
+  transition: background-color 0.2s ease;
+}
+
+.users-table tbody tr:hover {
+  background-color: #f8f9ff;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(67, 97, 238, 0.1);
+}
+
+.even-row {
+  background-color: #fafbfc;
+}
+
+.odd-row {
+  background-color: white;
+}
+
+.users-table tbody tr:hover.even-row,
+.users-table tbody tr:hover.odd-row {
+  background-color: #f8f9ff;
+}
+
+.order-id {
+  font-family: 'Courier New', monospace;
+  font-weight: 600;
+  color: #4361ee;
+  background: rgba(67, 97, 238, 0.1);
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+.text-center {
+  text-align: center;
+  font-weight: 600;
+}
+
+.total-amount {
+  font-weight: 700;
+  color: #059669;
+  font-size: 1.1rem;
+}
+
+.users-footer {
+  padding: 1.5rem 2rem;
+  background: #f8f9fa;
+  border-top: 1px solid #e9ecef;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #6c757d;
+}
+
+/* Tablet styles */
+@media (max-width: 1024px) {
+  .users-container {
+    margin-left: 80px; /* Sidebar likely collapsed on tablet */
+    padding: 1.5rem;
+  }
+  
+  .users-title {
+    font-size: 1.75rem;
+    padding: 1.5rem 1.5rem 1rem;
+  }
+  
+  .users-table {
+    font-size: 0.9rem;
+    min-width: 700px;
+  }
+  
+  .users-table th,
+  .users-table td {
+    padding: 0.875rem 0.75rem;
+  }
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+  .users-container {
+    margin-left: 0; /* Full width on mobile */
+    padding: 1rem;
+  }
+  
+  .users-title {
+    font-size: 1.5rem;
+    padding: 1.25rem 1rem 0.75rem;
+  }
+  
+  .users-table {
+    font-size: 0.85rem;
+    min-width: 600px;
+  }
+  
+  .users-table th,
+  .users-table td {
+    padding: 0.75rem 0.5rem;
+  }
+  
+  .users-table th {
+    font-size: 0.8rem;
+  }
+  
+  .users-footer {
+    padding: 1rem;
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+}
+
+/* Small mobile styles */
+@media (max-width: 480px) {
+  .users-container {
+    padding: 0.75rem;
+  }
+  
+  .users-content {
+    border-radius: 8px;
+  }
+  
+  .users-title {
+    font-size: 1.25rem;
+    padding: 1rem 0.75rem 0.5rem;
+  }
+  
+  .users-table {
+    font-size: 0.8rem;
+    min-width: 500px;
+  }
+  
+  .users-table th,
+  .users-table td {
+    padding: 0.625rem 0.375rem;
+  }
+  
+  .order-id {
+    padding: 0.375rem 0.5rem;
+    font-size: 0.75rem;
+  }
+  
+  .total-amount {
+    font-size: 1rem;
+  }
+}
+
+/* Extra small screens */
+@media (max-width: 360px) {
+  .users-table th,
+  .users-table td {
+    padding: 0.5rem 0.25rem;
+  }
+  
+  .users-table {
+    min-width: 450px;
+  }
+}
+
+/* Ensure consistent white backgrounds */
+.users-table,
+.users-table tbody,
+.users-table tbody tr,
+.users-table tbody td,
+.users-content {
+  background-color: white;
+}
+
+.even-row,
+.even-row td {
+  background-color: #fafbfc;
+}
+
+.odd-row,
+.odd-row td {
+  background-color: white;
+}
+
+.users-table tbody tr:hover,
+.users-table tbody tr:hover td,
+.users-table tbody tr:hover.even-row,
+.users-table tbody tr:hover.odd-row {
+  background-color: #f8f9ff !important;
+}
+
+/* Smooth scrollbar for table */
+.users-table-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.users-table-scroll::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.users-table-scroll::-webkit-scrollbar-thumb {
+  background: #4361ee;
+  border-radius: 4px;
+}
+
+.users-table-scroll::-webkit-scrollbar-thumb:hover {
+  background: #3730a3;
+}

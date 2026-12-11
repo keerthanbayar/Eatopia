@@ -1,0 +1,348 @@
+/* Dashboard.css - Responsive dashboard with sidebar integration */
+
+.dashboard-container {
+  margin-left: 240px; /* Match sidebar width */
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+  transition: margin-left 0.3s ease;
+  padding: 2rem;
+}
+
+/* When sidebar is collapsed or mobile */
+@media (max-width: 768px) {
+  .dashboard-container {
+    margin-left: 0; /* No sidebar margin on mobile */
+    margin-top: 0; /* Account for horizontal navbar */
+    padding: 1rem;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .dashboard-container {
+    margin-left: 200px; /* Narrower sidebar on tablet */
+    padding: 1.5rem;
+  }
+}
+
+/* Dashboard Header */
+.dashboard-header {
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.dashboard-header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #4361ee, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.2;
+}
+
+.dashboard-subtitle {
+  font-size: 1.1rem;
+  color: #64748b;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Metrics Grid */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Base Card Styles */
+.card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+  border-color: rgba(67, 97, 238, 0.2);
+}
+
+/* Metric Cards */
+.metric-card {
+  padding: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #4361ee, #7c3aed);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.metric-card:hover::before {
+  opacity: 1;
+}
+
+.metric-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(67, 97, 238, 0.1), rgba(124, 58, 237, 0.1));
+  color: #4361ee;
+  flex-shrink: 0;
+}
+
+.metric-content {
+  flex: 1;
+}
+
+.metric-content h3 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 0.25rem 0;
+  line-height: 1;
+}
+
+.metric-content p {
+  font-size: 0.875rem;
+  color: #64748b;
+  font-weight: 500;
+  margin: 0 0 0.5rem 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.metric-trend {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+.metric-trend.positive {
+  color: #059669;
+  background: rgba(5, 150, 105, 0.1);
+}
+
+.metric-trend.neutral {
+  color: #7c7c7c;
+  background: rgba(124, 124, 124, 0.1);
+}
+
+.metric-trend.negative {
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.1);
+}
+
+.rating-star {
+  font-size: 1.2rem;
+  margin-left: 0.25rem;
+}
+
+/* Chart Cards */
+.chart-card {
+  grid-column: span 2;
+  padding: 1.5rem;
+  min-height: 350px;
+}
+
+.tally-card {
+  grid-column: span 2;
+  padding: 1.5rem;
+  min-height: 350px;
+}
+
+/* Tablet Responsive */
+@media (max-width: 1024px) {
+  .dashboard-header h1 {
+    font-size: 2.25rem;
+  }
+  
+  .dashboard-subtitle {
+    font-size: 1rem;
+  }
+  
+  .metrics-grid {
+    gap: 1.25rem;
+  }
+  
+  .metric-card {
+    padding: 1.25rem;
+  }
+  
+  .metric-content h3 {
+    font-size: 1.5rem;
+  }
+  
+  .chart-card,
+  .tally-card {
+    min-height: 300px;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .dashboard-header {
+    margin-bottom: 2rem;
+  }
+  
+  .dashboard-header h1 {
+    font-size: 2rem;
+  }
+  
+  .dashboard-subtitle {
+    font-size: 0.95rem;
+  }
+  
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  
+  .chart-card,
+  .tally-card {
+    grid-column: span 2;
+    min-height: 280px;
+  }
+  
+  .metric-card {
+    padding: 1rem;
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+  }
+  
+  .metric-icon {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto;
+  }
+  
+  .metric-content h3 {
+    font-size: 1.4rem;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .dashboard-container {
+    padding: 0.75rem;
+  }
+  
+  .dashboard-header h1 {
+    font-size: 1.75rem;
+  }
+  
+  .dashboard-subtitle {
+    font-size: 0.9rem;
+  }
+  
+  .metrics-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  
+  .chart-card,
+  .tally-card {
+    grid-column: span 1;
+    min-height: 250px;
+    padding: 1rem;
+  }
+  
+  .metric-card {
+    padding: 0.875rem;
+  }
+  
+  .metric-content h3 {
+    font-size: 1.25rem;
+  }
+  
+  .metric-icon {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Extra Small Mobile */
+@media (max-width: 360px) {
+  .dashboard-container {
+    padding: 0.5rem;
+  }
+  
+  .dashboard-header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .metric-card {
+    padding: 0.75rem;
+  }
+  
+  .chart-card,
+  .tally-card {
+    padding: 0.75rem;
+    min-height: 220px;
+  }
+}
+
+/* Enhanced animations and interactions */
+.metric-card {
+  cursor: pointer;
+}
+
+.metric-card:active {
+  transform: translateY(-2px) scale(0.98);
+}
+
+.metric-icon {
+  transition: all 0.3s ease;
+}
+
+.metric-card:hover .metric-icon {
+  background: linear-gradient(135deg, rgba(67, 97, 238, 0.2), rgba(124, 58, 237, 0.2));
+  transform: scale(1.05);
+}
+
+/* Ensure proper spacing with horizontal navbar on mobile */
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding-top: 1.5rem; /* Extra space for horizontal navbar */
+  }
+}
+
+/* Loading states for chart components */
+.chart-card:empty,
+.tally-card:empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.chart-card:empty::before {
+  content: "Loading chart...";
+}
+
+.tally-card:empty::before {
+  content: "Loading tally...";
+}
